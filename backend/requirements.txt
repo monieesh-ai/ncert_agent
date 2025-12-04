@@ -1,0 +1,47 @@
+# FastAPI and Server
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+pydantic==2.5.3
+pydantic-settings==2.1.0
+# Note: python-jose and passlib removed - authentication not used in this simplified version
+
+# Database
+psycopg2-binary==2.9.9
+sqlalchemy==2.0.25
+redis==5.0.1
+
+# AI and ML
+# LLM Providers (configure in .env: LLM_PROVIDER="ollama" or "openai")
+openai==1.10.0  # Optional: Only needed if using OpenAI (LLM_PROVIDER=openai)
+requests>=2.31.0  # Required: For Ollama API calls (LLM_PROVIDER=ollama)
+# Note: Install Ollama separately from https://ollama.com (if using local LLM)
+
+# LangChain (minimal usage for text splitting)
+langchain==0.1.4
+langchain-openai==0.0.5
+langchain-community==0.0.16
+
+# Embeddings and Vector Search
+sentence-transformers==2.3.1
+transformers==4.36.0
+datasets==2.16.0
+nltk==3.8.1
+scikit-learn>=1.3,<1.6
+# faiss-gpu installed via conda (not pip)
+# torch, torchvision, torchaudio installed separately with CUDA support
+
+# Document Processing
+PyMuPDF==1.23.21
+pytesseract==0.3.10
+Pillow==10.2.0
+
+# Utilities
+httpx==0.26.0
+python-dotenv==1.0.0
+tenacity==8.2.3
+tiktoken==0.5.2
+numpy>=1.26,<3
+pandas>=2.1,<3
+tqdm==4.66.1
+

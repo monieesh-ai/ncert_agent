@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Question Paper Formatting */
+.question-paper-content ol {
+  list-style-type: decimal;
+  list-style-position: outside;
+  padding-left: 1.75rem;
+  margin: 1rem 0;
+}
+
+.question-paper-content ol li {
+  margin: 0.75rem 0;
+  padding-left: 0.5rem;
+  line-height: 1.7;
+  display: list-item;
+}
+
+/* First paragraph in list item (question text) should be inline */
+.question-paper-content ol li > p:first-child,
+.question-paper-content ol li > span:first-child {
+  display: inline;
+  margin: 0;
+  padding: 0;
+}
+
+/* Options (A), B), C), D) or a), b), c), d)) should be indented and on individual lines */
+.question-paper-content ol li p:not(:first-child) {
+  margin-left: 1.5rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  display: block;
+  line-height: 1.6;
+}
+
+/* Regular paragraphs outside lists */
+.question-paper-content p {
+  margin: 0.75rem 0;
+}
+
+/* Better spacing for question paper sections */
+.question-paper-content h2 {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.question-paper-content hr {
+  margin: 1.5rem 0;
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+/* KaTeX Math Equation Styling */
+/* Inline math equations */
+.katex {
+  font-size: 1.1em !important;
+  color: #e2e8f0 !important;
+  background: rgba(30, 41, 59, 0.5) !important;
+  padding: 0.2em 0.4em !important;
+  border-radius: 0.25rem !important;
+  display: inline-block !important;
+  line-height: 1.6 !important;
+  margin: 0 0.2em !important;
+}
+
+/* Block math equations (display mode) */
+.katex-display {
+  margin: 1.5em 0 !important;
+  padding: 1em !important;
+  background: rgba(15, 23, 42, 0.6) !important;
+  border-radius: 0.5rem !important;
+  border-left: 3px solid #06b6d4 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+}
+
+.katex-display > .katex {
+  display: inline-block !important;
+  text-align: left !important;
+  padding: 0 !important;
+  background: transparent !important;
+  margin: 0 !important;
+}
+
+/* Better spacing for math in paragraphs */
+p .katex,
+span .katex,
+li .katex {
+  vertical-align: baseline !important;
+}
+
+/* Math in list items */
+.question-paper-content li .katex {
+  margin: 0.3em 0.2em !important;
+}
+
+/* Ensure proper font rendering for math */
+.katex * {
+  font-family: 'KaTeX_Main', 'Times New Roman', serif !important;
+}
+
+.katex .mathnormal {
+  font-family: 'KaTeX_Math', 'Times New Roman', serif !important;
+  font-style: italic !important;
+}
+
+/* Improve readability of fractions and complex expressions */
+.katex .frac-line {
+  border-bottom-width: 0.04em !important;
+}
+
+/* Better contrast for math symbols */
+.katex .mord {
+  color: #e2e8f0 !important;
+}
+
+.katex .mop {
+  color: #94a3b8 !important;
+}
+
+.katex .mbin {
+  color: #cbd5e1 !important;
+}
+
+.katex .mrel {
+  color: #94a3b8 !important;
+}
+
+/* Responsive math equations */
+@media (max-width: 768px) {
+  .katex {
+    font-size: 1em !important;
+  }
+  
+  .katex-display {
+    font-size: 0.9em !important;
+    padding: 0.75em !important;
+  }
+}
+
